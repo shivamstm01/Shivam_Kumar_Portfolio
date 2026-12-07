@@ -9,13 +9,23 @@ export default defineConfig({
   plugins: [
     react(),
     Sitemap({
-      hostname: 'https://shivam-portfolio.vercel.app',
+      hostname: 'https://shivam-kumar-portfolio-lyart.vercel.app',
+      generateRobotsTxt: false, // public/robots.txt is used as is
       dynamicRoutes: [
         '/about',
         '/skills',
         '/experience',
         '/projects',
-        '/contact'
+        '/contact',
+        '/projects/1',
+        '/projects/2',
+        '/projects/3',
+        '/projects/4',
+        '/projects/5',
+        '/projects/6',
+        '/about/topic/tech-blog-1',
+        '/about/topic/research-ai-1',
+        '/about/topic/tech-js-ecosystem'
       ]
     })
   ],

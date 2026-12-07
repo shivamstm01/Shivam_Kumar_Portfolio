@@ -1,0 +1,77 @@
+# Shivam Kumar
+
+> Senior Software Development Engineer building web applications with React, Angular, TypeScript, Node.js and Java Spring Boot. This is the personal portfolio of Shivam Kumar.
+
+## Pages
+
+- [Home](https://shivam-kumar-portfolio-lyart.vercel.app/): Introduction and links to the rest of the site
+- [About](https://shivam-kumar-portfolio-lyart.vercel.app/about): Background, education, achievements and articles
+- [Skills](https://shivam-kumar-portfolio-lyart.vercel.app/skills): Languages, frameworks, databases and tools
+- [Experience](https://shivam-kumar-portfolio-lyart.vercel.app/experience): Work history
+- [Projects](https://shivam-kumar-portfolio-lyart.vercel.app/projects): Selected project work
+- [Contact](https://shivam-kumar-portfolio-lyart.vercel.app/contact): How to get in touch
+
+## Experience
+
+- Senior Frontend Developer, Newrise Technosys Pvt. Ltd., Bhopal (Aug 2024 - Present)
+- Software Developer, Capital Hub, Bengaluru (Apr 2023 - Jun 2024)
+- Software Engineer, Wittybrains Software Technologies Pvt. Ltd., Noida (Jun 2022 - Mar 2023)
+
+## Skills
+
+- Languages: JavaScript, TypeScript, Java, C#, HTML5, CSS3
+- Frontend: Angular, React.js, Context API, RxJS, NgRx, Redux, Fluent UI, Tailwind CSS, Material UI, Bootstrap
+- Backend: Node.js, Express.js, Java Spring Boot
+- Databases: MongoDB, MySQL
+- Tools: Git, Azure DevOps, Postman, Prisma, REST APIs, CI/CD pipelines, XUnit
+- Other: Power BI (Embedded), Agile methodologies
+
+## Projects
+
+- [Betternight](https://shivam-kumar-portfolio-lyart.vercel.app/projects/1): Healthcare web application for sleep health
+- [Sharecare](https://shivam-kumar-portfolio-lyart.vercel.app/projects/2): Health and wellness platform
+- [PharmaDem](https://shivam-kumar-portfolio-lyart.vercel.app/projects/3): Pharmaceutical R&D platform
+- [Beej Nigam](https://shivam-kumar-portfolio-lyart.vercel.app/projects/4): Government accounting system
+- [BHEL-KPMG PIVOT](https://shivam-kumar-portfolio-lyart.vercel.app/projects/5): Project monitoring and analytics platform
+- [JSW Pivot](https://shivam-kumar-portfolio-lyart.vercel.app/projects/6): Project management and analytics platform
+
+## Education
+
+- Master of Science in Artificial Intelligence and Cyber Security, Indian Institute of Technology, Patna (Dec 2025 - Dec 2027)
+- Bachelor of Technology in Computer Science & Engineering, Rajiv Gandhi Proudyogiki Vishwavidyalaya, Bhopal (Aug 2018 - Jul 2022)
+
+## FAQ
+
+### Who is Shivam Kumar?
+
+Shivam Kumar is a Senior Software Development Engineer who builds web applications with React, Angular, TypeScript, Node.js and Java Spring Boot.
+
+### Which technologies does Shivam work with?
+
+React.js, Angular, TypeScript, JavaScript, Node.js, Express.js, Java Spring Boot, MySQL and MongoDB, along with tools such as Git, Azure DevOps, Postman and Power BI Embedded.
+
+### How much professional experience does Shivam have?
+
+Shivam has worked professionally since June 2022: at Wittybrains Software Technologies, then Capital Hub, and at Newrise Technosys since August 2024.
+
+### What kind of projects has Shivam worked on?
+
+Healthcare and wellness platforms, a pharmaceutical R&D platform, a government accounting system, and project monitoring and analytics platforms.
+
+### What is Shivam's education?
+
+A B.Tech in Computer Science & Engineering from Rajiv Gandhi Proudyogiki Vishwavidyalaya (2018 to 2022), and an M.Sc. in Artificial Intelligence and Cyber Security at IIT Patna (December 2025 to December 2027).
+
+### Is Shivam open to new projects?
+
+Yes. Shivam is open to discussing new projects, creative ideas and opportunities.
+
+### How can I contact Shivam?
+
+Email shivamstm01@gmail.com, or use the form on the Contact page.
+
+## Contact
+
+- Email: shivamstm01@gmail.com
+- GitHub: https://github.com/shivamstm01
+- LinkedIn: https://www.linkedin.com/in/shivam-kumar-31ba7b169/

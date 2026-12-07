@@ -3,9 +3,14 @@ import { motion, AnimatePresence } from "framer-motion"
 import { Mail, MapPin, Phone, Send, CheckCircle } from "lucide-react"
 import { useLanguage } from "@/context/LanguageContext"
 import SEO from "@/components/SEO"
+import Faq from "@/sections/Faq"
+import { homeContent } from "@/data/home"
+import { pageFaqs } from "@/data/faqs"
+import { seoKeywords } from "@/data/seo"
+import { PageHeader } from "@/components/motion"
 
 const Contact = () => {
-    const { t } = useLanguage()
+    const { t, language } = useLanguage()
     const [isSubmitted, setIsSubmitted] = useState(false)
 
     const [formData, setFormData] = useState({
@@ -24,7 +29,7 @@ const Contact = () => {
 
         window.open(gmailLink, '_blank')
 
-        // Simulate form submission visually
+        // Show the next step once the Gmail tab has opened
         setTimeout(() => {
             setIsSubmitted(true)
             setFormData({ name: "", email: "", subject: "", message: "" })
@@ -37,24 +42,16 @@ const Contact = () => {
     }
 
     return (
-        <div className="container px-4 py-16 md:px-6 md:py-24">
+        <div>
             <SEO
                 title="Contact Me"
                 description="Get in touch with Shivam Kumar for collaboration, job opportunities, or just to say hi."
+                keywords={seoKeywords.contact}
                 url="/contact"
             />
-            <div className="space-y-4 text-center mb-12">
-                <motion.div
-                    initial={{ opacity: 0, y: -20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                >
-                    <h2 className="text-3xl font-bold tracking-normal sm:text-4xl pb-2 leading-normal">{t.contact.title}</h2>
-                    <p className="text-muted-foreground">{t.contact.subtitle}</p>
-                </motion.div>
-            </div>
+            <PageHeader eyebrow={t.nav.contact} title={t.contact.title} subtitle={t.contact.subtitle} />
 
-            <div className="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+            <div className="shell grid gap-12 py-16 md:grid-cols-2">
                 {/* Contact Info */}
                 <motion.div
                     initial={{ opacity: 0, x: -20 }}
@@ -70,10 +67,10 @@ const Contact = () => {
 
                         <div className="space-y-4">
                             <motion.div
-                                whileHover={{ scale: 1.05 }}
-                                className="flex items-center space-x-4 p-3 rounded-lg hover:bg-accent/50 transition-colors"
+                                whileHover={{ x: 6 }}
+                                className="flex items-center space-x-4 p-3 border-b hover:bg-muted transition-colors"
                             >
-                                <div className="bg-primary/10 p-3 rounded-full text-primary">
+                                <div className="border p-3 rounded-[2px] text-iris">
                                     <Mail className="h-6 w-6" />
                                 </div>
                                 <div>
@@ -85,10 +82,10 @@ const Contact = () => {
                             </motion.div>
 
                             <motion.div
-                                whileHover={{ scale: 1.05 }}
-                                className="flex items-center space-x-4 p-3 rounded-lg hover:bg-accent/50 transition-colors"
+                                whileHover={{ x: 6 }}
+                                className="flex items-center space-x-4 p-3 border-b hover:bg-muted transition-colors"
                             >
-                                <div className="bg-primary/10 p-3 rounded-full text-primary">
+                                <div className="border p-3 rounded-[2px] text-iris">
                                     <Phone className="h-6 w-6" />
                                 </div>
                                 <div>
@@ -100,10 +97,10 @@ const Contact = () => {
                             </motion.div>
 
                             <motion.div
-                                whileHover={{ scale: 1.05 }}
-                                className="flex items-center space-x-4 p-3 rounded-lg hover:bg-accent/50 transition-colors"
+                                whileHover={{ x: 6 }}
+                                className="flex items-center space-x-4 p-3 border-b hover:bg-muted transition-colors"
                             >
-                                <div className="bg-primary/10 p-3 rounded-full text-primary">
+                                <div className="border p-3 rounded-[2px] text-iris">
                                     <MapPin className="h-6 w-6" />
                                 </div>
                                 <div>
@@ -120,7 +117,7 @@ const Contact = () => {
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.5, delay: 0.4 }}
-                    className="rounded-xl border bg-card text-card-foreground shadow-lg p-6 relative overflow-hidden"
+                    className="rounded border bg-card text-card-foreground p-6 lg:p-8 relative overflow-hidden"
                 >
                     <AnimatePresence mode="wait">
                         {isSubmitted ? (
@@ -139,9 +136,9 @@ const Contact = () => {
                                 >
                                     <CheckCircle className="w-10 h-10" />
                                 </motion.div>
-                                <h3 className="text-2xl font-bold">Message Sent!</h3>
+                                <h3 className="text-2xl font-bold">Almost done!</h3>
                                 <p className="text-muted-foreground max-w-xs">
-                                    Thank you for reaching out. I'll get back to you as soon as possible.
+                                    Your message is ready in a new Gmail tab. Press Send there to deliver it.
                                 </p>
                                 <button
                                     onClick={() => setIsSubmitted(false)}
@@ -159,7 +156,7 @@ const Contact = () => {
                                 onSubmit={handleSubmit}
                                 className="space-y-4"
                             >
-                                <div className="grid grid-cols-2 gap-4">
+                                <div className="grid gap-4 sm:grid-cols-2">
                                     <div className="space-y-2">
                                         <label htmlFor="name" className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
                                             {t.contact.form.name}
@@ -168,7 +165,7 @@ const Contact = () => {
                                             id="name"
                                             value={formData.name}
                                             onChange={handleChange}
-                                            className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 transition-all focus:border-primary"
+                                            className="field"
                                             placeholder={t.contact.form.placeholderName}
                                             required
                                         />
@@ -182,7 +179,7 @@ const Contact = () => {
                                             type="email"
                                             value={formData.email}
                                             onChange={handleChange}
-                                            className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 transition-all focus:border-primary"
+                                            className="field"
                                             placeholder={t.contact.form.placeholderEmail}
                                             required
                                         />
@@ -197,7 +194,7 @@ const Contact = () => {
                                         id="subject"
                                         value={formData.subject}
                                         onChange={handleChange}
-                                        className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 transition-all focus:border-primary"
+                                        className="field"
                                         placeholder={t.contact.form.placeholderSubject}
                                         required
                                     />
@@ -211,25 +208,22 @@ const Contact = () => {
                                         id="message"
                                         value={formData.message}
                                         onChange={handleChange}
-                                        className="flex min-h-[120px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 transition-all focus:border-primary"
+                                        className="field min-h-[140px]"
                                         placeholder={t.contact.form.placeholderMessage}
                                         required
                                     />
                                 </div>
 
-                                <motion.button
-                                    whileHover={{ scale: 1.02 }}
-                                    whileTap={{ scale: 0.98 }}
-                                    type="submit"
-                                    className="inline-flex h-10 w-full items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50"
-                                >
-                                    <Send className="mr-2 h-4 w-4" /> {t.contact.form.send}
-                                </motion.button>
+                                <button type="submit" className="btn btn-solid w-full">
+                                    {t.contact.form.send} <Send className="h-4 w-4" />
+                                </button>
                             </motion.form>
                         )}
                     </AnimatePresence>
                 </motion.div>
             </div>
+
+            <Faq title={homeContent[language].faqTitle} items={pageFaqs[language].contact} />
         </div>
     )
 }

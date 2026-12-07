@@ -3,9 +3,14 @@ import { useLanguage } from "@/context/LanguageContext"
 import { Link } from "react-router-dom"
 import { topicsData } from "@/data/topics"
 import SEO from "@/components/SEO"
+import Faq from "@/sections/Faq"
+import { homeContent } from "@/data/home"
+import { pageFaqs } from "@/data/faqs"
+import { seoKeywords } from "@/data/seo"
+import { PageHeader } from "@/components/motion"
 
 const About = () => {
-    const { t } = useLanguage()
+    const { t, language } = useLanguage()
 
     const containerVariants = {
         hidden: { opacity: 0 },
@@ -25,34 +30,27 @@ const About = () => {
     }
 
     return (
-        <div className="container px-4 py-16 md:px-6 md:py-24 overflow-hidden">
+        <div>
             <SEO
                 title="About Me"
                 description="Learn more about Shivam Kumar, a Senior Software Development Engineer with a Master's in AI & Cyber Security."
+                keywords={seoKeywords.about}
                 url="/about"
             />
+            <PageHeader eyebrow={t.nav.about} title={t.about.title} subtitle={t.about.subtitle} />
             <motion.div
                 variants={containerVariants}
                 initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                className="max-w-3xl mx-auto space-y-8"
+                animate="visible"
+                className="shell py-16"
             >
-                <motion.div variants={itemVariants} className="space-y-2 text-center">
-                    <h2 className="text-3xl font-bold tracking-normal sm:text-4xl relative inline-block pb-2 leading-normal">
-                        {t.about.title}
-                        <span className="absolute -bottom-1 left-0 w-full h-1 bg-primary/50 rounded-full" />
-                    </h2>
-                    <p className="text-muted-foreground">{t.about.subtitle}</p>
-                </motion.div>
-
-                <div className="prose prose-gray dark:prose-invert mx-auto">
-                    <motion.p variants={itemVariants} className="text-lg leading-relaxed text-muted-foreground">
+                <div className="max-w-6xl">
+                    <motion.p variants={itemVariants} className="max-w-4xl text-xl leading-relaxed text-muted-foreground md:text-2xl">
                         {t.about.description}
                     </motion.p>
 
-                    <motion.div variants={itemVariants} className="mt-8">
-                        <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
+                    <motion.div variants={itemVariants} className="mt-16">
+                        <h3 className="text-3xl font-medium mb-4 flex items-center gap-2">
                             {t.about.education}
                         </h3>
                         <div className="space-y-6">
@@ -62,23 +60,23 @@ const About = () => {
                             ].map((edu, idx) => (
                                 <motion.div
                                     key={idx}
-                                    whileHover={{ scale: 1.02 }}
-                                    className="rounded-lg border bg-card text-card-foreground shadow-sm p-6 hover:shadow-md transition-all"
+                                    whileHover={{ y: -4 }}
+                                    className="rounded border bg-card text-card-foreground p-6 transition-colors hover:border-iris"
                                 >
                                     <div className="flex justify-between items-start flex-col sm:flex-row gap-2">
                                         <div>
                                             <h4 className="font-semibold text-lg">{edu.title}</h4>
                                             <p className="text-muted-foreground">{edu.school}</p>
                                         </div>
-                                        <span className="text-sm font-medium bg-secondary px-2 py-1 rounded">{edu.date}</span>
+                                        <span className="tag whitespace-nowrap">{edu.date}</span>
                                     </div>
                                 </motion.div>
                             ))}
                         </div>
                     </motion.div>
 
-                    <motion.div variants={itemVariants} className="mt-8">
-                        <h3 className="text-xl font-bold mb-4">{t.about.achievements}</h3>
+                    <motion.div variants={itemVariants} className="mt-16">
+                        <h3 className="text-3xl font-medium mb-4">{t.about.achievements}</h3>
                         <ul className="grid gap-3">
                             {[
                                 "Increased user engagement by 30% by implementing advanced React/Angular features, optimizing UI/UX, and improving performance.",
@@ -89,23 +87,23 @@ const About = () => {
                                 <motion.li
                                     key={idx}
                                     variants={itemVariants}
-                                    className="flex items-start gap-2 text-muted-foreground p-3 rounded-lg hover:bg-muted/50 transition-colors"
+                                    className="flex items-start gap-2 text-muted-foreground p-3 border-b hover:bg-muted transition-colors"
                                 >
-                                    <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
+                                    <span className="mt-1.5 h-1.5 w-1.5 bg-iris shrink-0" />
                                     <span>{ach}</span>
                                 </motion.li>
                             ))}
                         </ul>
                     </motion.div>
 
-                    <motion.div variants={itemVariants} className="mt-12">
-                        <h3 className="text-xl font-bold mb-6">Research & Insights</h3>
-                        <div className="grid gap-6 md:grid-cols-2">
+                    <motion.div variants={itemVariants} className="mt-16">
+                        <h3 className="text-3xl font-medium mb-6">Research & Insights</h3>
+                        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                             {topicsData.map((topic) => (
                                 <Link to={`/about/topic/${topic.id}`} key={topic.id} className="group cursor-pointer">
                                     <motion.div
-                                        whileHover={{ scale: 1.02 }}
-                                        className="h-full rounded-xl border bg-card text-card-foreground shadow-sm overflow-hidden hover:shadow-lg transition-all"
+                                        whileHover={{ y: -4 }}
+                                        className="h-full rounded border bg-card text-card-foreground overflow-hidden transition-colors hover:border-iris"
                                     >
                                         <div className="aspect-video relative overflow-hidden">
                                             {topic.image ? (
@@ -125,7 +123,7 @@ const About = () => {
                                         </div>
                                         <div className="p-5 space-y-2">
                                             <div className="text-sm text-muted-foreground">{topic.date}</div>
-                                            <h4 className="font-semibold text-lg leading-tight group-hover:text-primary transition-colors">
+                                            <h4 className="font-semibold text-lg leading-tight group-hover:text-iris transition-colors">
                                                 {topic.title}
                                             </h4>
                                             <p className="text-sm text-muted-foreground line-clamp-2">
@@ -139,6 +137,8 @@ const About = () => {
                     </motion.div>
                 </div>
             </motion.div>
+
+            <Faq title={homeContent[language].faqTitle} items={pageFaqs[language].about} />
         </div>
     )
 }

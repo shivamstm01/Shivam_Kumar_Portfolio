@@ -5,10 +5,19 @@ import { projectsData } from "@/data/projects"
 import { ExternalLink, Github } from "lucide-react"
 import { useLanguage } from "@/context/LanguageContext"
 import SEO from "@/components/SEO"
+import Faq from "@/sections/Faq"
+import { homeContent } from "@/data/home"
+import { pageFaqs } from "@/data/faqs"
+import { seoKeywords } from "@/data/seo"
+import { PageHeader } from "@/components/motion"
+
+type Filter = "All" | "Full Stack" | "Frontend" | "Backend"
+
+const categories: Filter[] = ["All", "Full Stack", "Frontend", "Backend"]
 
 const Projects = () => {
     const { t, language } = useLanguage()
-    const [filter, setFilter] = useState<"All" | "Full Stack" | "Frontend" | "Backend">("All")
+    const [filter, setFilter] = useState<Filter>("All")
 
     const projects = projectsData[language]
 
@@ -16,49 +25,44 @@ const Projects = () => {
         (project) => filter === "All" || project.category === filter
     )
 
-    const categories = ["All", "Full Stack", "Frontend", "Backend"]
-
     return (
-        <div className="container px-4 py-16 md:px-6 md:py-24">
+        <div>
             <SEO
                 title="Projects"
-                description="Explore my portfolio of projects featuring Full Stack applications, AI integrations, and more."
+                description="Projects by Shivam Kumar across healthcare, pharma R&D, government accounting and project monitoring, built with Angular, React, Node.js and Spring Boot."
+                keywords={seoKeywords.projects}
                 url="/projects"
             />
-            <div className="space-y-4 text-center mb-12">
-                <h2 className="text-3xl font-bold tracking-normal sm:text-4xl pb-2 leading-normal">Projects</h2>
-                <p className="text-muted-foreground">Some of my recent work</p>
-            </div>
+            <PageHeader eyebrow={t.nav.projects} title={t.projects.title} subtitle={t.projects.subtitle} />
 
-            <div className="flex justify-center gap-4 mb-12 flex-wrap">
+            <div className="shell flex flex-wrap gap-2 py-8">
                 {categories.map((category) => (
                     <button
                         key={category}
-                        onClick={() => setFilter(category as any)}
-                        className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${filter === category
-                            ? "bg-primary text-primary-foreground"
-                            : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
-                            }`}
+                        onClick={() => setFilter(category)}
+                        className={`relative rounded-[2px] border px-4 py-2 text-sm font-medium transition-colors ${filter === category ? "border-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
                     >
-                        {category}
+                        {filter === category && <motion.span layoutId="filter-pill" className="absolute inset-0 bg-primary" transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }} />}
+                        <span className="relative">{category}</span>
                     </button>
                 ))}
             </div>
 
             <motion.div
-                className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto"
+                className="shell grid gap-6 pb-20 md:grid-cols-2 lg:grid-cols-3"
                 layout
             >
-                <AnimatePresence>
+                <AnimatePresence mode="popLayout">
                     {filteredProjects.map((project) => (
                         <motion.div
                             key={project.id}
                             layout
-                            initial={{ opacity: 0, scale: 0.9 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            exit={{ opacity: 0, scale: 0.9 }}
-                            transition={{ duration: 0.3 }}
-                            className="rounded-xl border bg-card text-card-foreground shadow overflow-hidden flex flex-col hover:shadow-lg transition-shadow duration-300 group"
+                            initial={{ opacity: 0, y: 24 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            whileHover={{ y: -6 }}
+                            exit={{ opacity: 0, y: 12 }}
+                            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                            className="rounded border bg-card text-card-foreground overflow-hidden flex flex-col transition-[border-color,box-shadow] duration-300 hover:border-iris hover:shadow-[0_24px_60px_-30px_hsl(var(--iris)/0.6)] group"
                         >
                             <Link to={`/projects/${project.id}`} className="block relative aspect-video overflow-hidden cursor-pointer">
                                 <img
@@ -67,20 +71,20 @@ const Projects = () => {
                                     className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110"
                                 />
                                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                                    <span className="text-white font-medium px-4 py-2 border border-white/30 rounded-full backdrop-blur-sm">
+                                    <span className="text-white font-medium px-4 py-2 border border-white/30 rounded-[2px] backdrop-blur-sm">
                                         View Details
                                     </span>
                                 </div>
                             </Link>
                             <div className="p-6 flex-1 flex flex-col">
                                 <Link to={`/projects/${project.id}`} className="hover:underline">
-                                    <h3 className="text-xl font-bold mb-2">{project.title}</h3>
+                                    <h3 className="text-xl font-medium mb-2">{project.title}</h3>
                                 </Link>
                                 <p className="text-muted-foreground text-sm mb-4 flex-1">{project.description}</p>
 
                                 <div className="flex flex-wrap gap-2 mb-6">
                                     {project.tags.map((tag) => (
-                                        <span key={tag} className="text-xs font-medium px-2 py-1 bg-secondary rounded-md">
+                                        <span key={tag} className="tag">
                                             {tag}
                                         </span>
                                     ))}
@@ -113,6 +117,8 @@ const Projects = () => {
                     ))}
                 </AnimatePresence>
             </motion.div>
+
+            <Faq title={homeContent[language].faqTitle} items={pageFaqs[language].projects} />
         </div>
     )
 }

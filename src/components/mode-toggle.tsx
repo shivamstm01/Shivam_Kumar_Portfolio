@@ -7,7 +7,7 @@ export function ModeToggle() {
     return (
         <button
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            className="relative inline-flex h-9 w-9 items-center justify-center rounded-md border bg-background hover:bg-accent hover:text-accent-foreground"
+            className="relative inline-flex h-9 w-9 items-center justify-center rounded-[2px] border bg-background hover:bg-accent hover:text-accent-foreground"
             aria-label="Toggle theme"
         >
             <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
